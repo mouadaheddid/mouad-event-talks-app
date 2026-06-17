@@ -1,0 +1,613 @@
+/* ==========================================================================
+   CSS Design Tokens & Core Styles
+   ========================================================================== */
+:root {
+    --bg-color: #080c14;
+    --card-bg: rgba(17, 25, 40, 0.55);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-hover-border: rgba(66, 133, 244, 0.3);
+    
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    /* Branding Colors */
+    --color-primary: #4285f4;
+    --color-primary-glow: rgba(66, 133, 244, 0.15);
+    
+    /* Category Colors */
+    --cat-feature: #10b981;
+    --cat-feature-bg: rgba(16, 185, 129, 0.1);
+    --cat-announcement: #3b82f6;
+    --cat-announcement-bg: rgba(59, 130, 246, 0.1);
+    --cat-change: #f59e0b;
+    --cat-change-bg: rgba(245, 158, 11, 0.1);
+    --cat-breaking: #ef4444;
+    --cat-breaking-bg: rgba(239, 68, 68, 0.1);
+    --cat-issue: #ec4899;
+    --cat-issue-bg: rgba(236, 72, 153, 0.1);
+    --cat-general: #8b5cf6;
+    --cat-general-bg: rgba(139, 92, 246, 0.1);
+    
+    /* Global Settings */
+    --font-heading: 'Outfit', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Background Glow FX (Glassmorphism Enhancements)
+   ========================================================================== */
+.glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: pulse 8s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(66, 133, 244, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.glow-2 {
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    animation-delay: -4s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.15) translate(30px, 30px); }
+}
+
+/* ==========================================================================
+   App Container & Layout
+   ========================================================================== */
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bq-logo {
+    width: 44px;
+    height: 44px;
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 8px rgba(66, 133, 244, 0.5));
+}
+
+.title-group h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 40%, #a5c7fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sub-badge {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(66, 133, 244, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #3370d4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+}
+
+.refresh-icon.spinning {
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Shared Card Design (Glassmorphism)
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   Stats Bar
+   ========================================================================== */
+.stats-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 24px;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-divider {
+    width: 1px;
+    background-color: var(--card-border);
+}
+
+/* Custom stats text colors */
+.text-feature { color: var(--cat-feature); }
+.text-announcement { color: var(--cat-announcement); }
+.text-breaking { color: var(--cat-breaking); }
+
+/* ==========================================================================
+   Search & Filtering
+   ========================================================================== */
+.controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    height: 54px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    width: 100%;
+    margin-left: 12px;
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.clear-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+}
+
+.clear-btn:hover {
+    color: var(--text-primary);
+}
+
+.filter-wrapper {
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.filter-wrapper::-webkit-scrollbar {
+    height: 4px;
+}
+
+.filter-wrapper::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 4px;
+}
+
+.filter-chips {
+    display: flex;
+    gap: 10px;
+    min-width: max-content;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.chip.active {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 12px rgba(66, 133, 244, 0.35);
+}
+
+/* ==========================================================================
+   Feed Timeline & Cards
+   ========================================================================== */
+.feed-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.release-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.release-card:hover {
+    border-color: var(--card-hover-border);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Header within card */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.card-meta svg {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+}
+
+/* Category Badge styles */
+.badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid transparent;
+}
+
+.badge-feature {
+    background-color: var(--cat-feature-bg);
+    color: var(--cat-feature);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.badge-announcement {
+    background-color: var(--cat-announcement-bg);
+    color: var(--cat-announcement);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.badge-change {
+    background-color: var(--cat-change-bg);
+    color: var(--cat-change);
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+.badge-breaking {
+    background-color: var(--cat-breaking-bg);
+    color: var(--cat-breaking);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.badge-issue {
+    background-color: var(--cat-issue-bg);
+    color: var(--cat-issue);
+    border-color: rgba(236, 72, 153, 0.2);
+}
+
+.badge-general {
+    background-color: var(--cat-general-bg);
+    color: var(--cat-general);
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+/* Card content body formatting */
+.card-content {
+    color: var(--text-primary);
+    font-size: 0.98rem;
+    word-break: break-word;
+}
+
+.card-content p {
+    margin-bottom: 12px;
+}
+
+.card-content p:last-child {
+    margin-bottom: 0;
+}
+
+.card-content a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--color-primary);
+    transition: var(--transition-fast);
+}
+
+.card-content a:hover {
+    color: #a5c7fd;
+    border-bottom-style: solid;
+}
+
+.card-content code {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    color: #e5e7eb;
+}
+
+.card-content ul {
+    margin-left: 20px;
+    margin-bottom: 12px;
+}
+
+.card-content li {
+    margin-bottom: 6px;
+}
+
+/* Source & Tweet links in card footer */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tweet-link, .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.tweet-link:hover {
+    color: #1d9bf0; /* Twitter Blue */
+    text-shadow: 0 0 8px rgba(29, 155, 240, 0.3);
+}
+
+.source-link:hover {
+    color: var(--color-primary);
+    text-shadow: 0 0 8px rgba(66, 133, 244, 0.3);
+}
+
+.tweet-link svg, .source-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ==========================================================================
+   State Elements (Loading, Error, Empty)
+   ========================================================================== */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px 0;
+    color: var(--text-secondary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.05);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+.error-container, .empty-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    gap: 16px;
+}
+
+.error-icon, .empty-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--text-muted);
+}
+
+.error-icon {
+    color: var(--cat-breaking);
+}
+
+.error-container h3, .empty-container h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.error-container p, .empty-container p {
+    color: var(--text-secondary);
+    max-width: 400px;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app-footer {
+    text-align: center;
+    padding-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--card-border);
+}
+
+/* ==========================================================================
+   Responsiveness
+   ========================================================================== */
+@media (max-width: 600px) {
+    .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    
+    .stats-bar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+    }
+    
+    .stat-divider {
+        width: 100%;
+        height: 1px;
+    }
+    
+    .logo-area {
+        justify-content: center;
+    }
+}

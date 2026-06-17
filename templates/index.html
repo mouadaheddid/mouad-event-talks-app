@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Google Cloud BigQuery Release Notes with rich filtering, instant search, and a beautiful premium design.">
+    <title>BigQuery Release Notes Explorer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="bq-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M19.25 12C19.25 15.4518 16.4518 18.25 12 18.25C7.54822 18.25 4.75 15.4518 4.75 12C4.75 8.54822 7.54822 5.75 12 5.75C16.4518 5.75 19.25 8.54822 19.25 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 2.25V5.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 18.25V21.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2.25 12H5.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.25 12H21.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12L15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="title-group">
+                    <h1>BigQuery</h1>
+                    <span class="sub-badge">Release Notes Explorer</span>
+                </div>
+            </div>
+            <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                <svg class="icon refresh-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-1.19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Refresh</span>
+            </button>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar card">
+            <div class="stat-item">
+                <span class="stat-value" id="stat-total">-</span>
+                <span class="stat-label">Total Updates</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-value text-feature" id="stat-features">-</span>
+                <span class="stat-label">Features</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-value text-announcement" id="stat-announcements">-</span>
+                <span class="stat-label">Announcements</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-value text-breaking" id="stat-breaking">-</span>
+                <span class="stat-label">Breaking / Issues</span>
+            </div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="controls-area">
+            <div class="search-box card">
+                <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search keywords, queries, features...">
+                <button id="clear-search" class="clear-btn" style="display: none;">&times;</button>
+            </div>
+
+            <div class="filter-wrapper">
+                <div class="filter-chips" id="filter-chips">
+                    <button class="chip active" data-category="all">All</button>
+                    <button class="chip" data-category="Feature">Features</button>
+                    <button class="chip" data-category="Announcement">Announcements</button>
+                    <button class="chip" data-category="Change">Changes</button>
+                    <button class="chip" data-category="Breaking">Breaking</button>
+                    <button class="chip" data-category="Issue">Issues</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Feed / Timeline -->
+        <main class="feed-section">
+            <!-- Loading Indicator -->
+            <div id="loading-state" class="loading-container">
+                <div class="spinner"></div>
+                <p>Fetching the latest BigQuery release notes...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-container card" style="display: none;">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M12 9V14M12 17.01H12.01M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>Failed to load release notes</h3>
+                <p id="error-message">Could not establish connection to the update server.</p>
+                <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-container card" style="display: none;">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2005/svg">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>No updates match your search</h3>
+                <p>Try checking your spelling or selecting another filter category.</p>
+            </div>
+
+            <!-- Feed Content -->
+            <div id="feed-content" class="feed-timeline" style="display: none;">
+                <!-- Cards injected via JS -->
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>BigQuery Release Notes Explorer &bull; Powered by Google Cloud RSS Feed</p>
+        </footer>
+    </div>
+
+    <!-- Local Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
